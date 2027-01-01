@@ -1,4 +1,4 @@
-# NIGHTHAWK 5.0.0
+# NIGHTHAWK 5.3.0
 
 **NIGHTHAWK** is a desktop network scanning and security-reporting tool built around Nmap. It provides a guided interface for configuring scans, viewing live Nmap output, understanding exposed ports and services, assessing risk, and generating HTML, JSON, CSV, and text reports.
 
@@ -61,7 +61,7 @@ For raw-packet scans such as TCP SYN, UDP, or OS detection, run the application 
 
 - [What You Can Do](#what-you-can-do)
 - [Download and Use](#download-and-use)
-- [What's New in Version 5](#whats-new-in-version-5)
+- [What's New in Version 5.3](#whats-new-in-version-53)
 - [Features](#features)
 - [Interface Tour](#interface-tour)
 - [How It Works](#how-it-works)
@@ -82,14 +82,14 @@ For raw-packet scans such as TCP SYN, UDP, or OS detection, run the application 
 
 ---
 
-## What's New in Version 5
+## What's New in Version 5.3
 
-Version 5 builds on v4.2 with enterprise scan mode, severity pie chart, and scan/reporting fixes.
+Version 5.3 adds a working Enterprise 1-click scan mode, with the 5.2 dashboard and reporting improvements.
 
 <p align="center">
   <img src="screenshots/screenshot-single.png" alt="NIGHTHAWK 5 dashboard in the dark theme" width="900">
   <br>
-  <sub>Version 5 — enterprise 1-click scan, severity pie, risk legend, service mix, and recommendations.</sub>
+  <sub>Version 5.3 — Enterprise 1-click scan, severity pie, risk legend, service mix, and recommendations.</sub>
 </p>
 
 | Area | What changed |
@@ -482,7 +482,7 @@ python -m nighthawk_app --version
 Example `--help` output:
 
 ```
-NIGHTHAWK 5.0.0 - Advanced Network Scanner
+NIGHTHAWK 5.3.0 - Advanced Network Scanner
 
 Usage: ./scanner.py [OPTIONS]
        python -m nighthawk_app [OPTIONS]

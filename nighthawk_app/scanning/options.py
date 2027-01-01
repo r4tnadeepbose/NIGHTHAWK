@@ -41,6 +41,8 @@ TIMING_TEMPLATES = {
 
 PROFILES = {
     "Custom / Manual": None,
+    "Enterprise 1-Click": {"type": "TCP Connect (-sT)", "ports": "Top 1000",
+                            "service": True, "os": True, "timing": "Aggressive (T4)"},
     "Quick TCP (Top 100)": {"type": "TCP Connect (-sT)", "ports": "Top 100",
                             "service": True, "os": False, "timing": "Insane (T5)"},
     "Intense Scan (All)": {"type": "TCP Connect (-sT)", "ports": "All",

@@ -20,6 +20,10 @@ class SidebarMixin:
 
         actions = tk.Frame(self.sidebar, bg=self.PANEL)
         actions.pack(fill=tk.X, side=tk.BOTTOM, padx=15, pady=14)
+        self.enterprise_btn = self.make_button(
+            actions, "⚡ ENTER ENTERPRISE", self.start_enterprise_scan, "default",
+            font=("Consolas", 9, "bold"), pady=8)
+        self.enterprise_btn.pack(fill=tk.X, pady=(0, 6))
         self.start_btn = self.make_button(actions, "▶  START SCAN", self.start_scan, "primary",
                                           font=("Consolas", 11, "bold"), pady=11)
         self.start_btn.pack(fill=tk.X)
@@ -130,6 +134,14 @@ class SidebarMixin:
 
         self.sidebar_canvas.bind("<Configure>", lambda event: self._sync_sidebar_height())
         self.scan_type_changed(self.scan_type.get())
+
+    def start_enterprise_scan(self):
+        """Apply the Enterprise profile and start one-click scanning."""
+        self.profile_var.set("Enterprise 1-Click")
+        self.apply_profile("Enterprise 1-Click")
+        self.check_vars["nse_default"].set(True)
+        self.check_vars["nse_vuln"].set(True)
+        self.start_scan()
 
     def _form_field(self, parent, label, widget):
         self.field_label(parent, label).pack(fill=tk.X, pady=(10, 4))
