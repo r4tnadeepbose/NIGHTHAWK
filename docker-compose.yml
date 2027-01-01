@@ -1,0 +1,15 @@
+services:
+  nighthawk:
+    build: .
+    container_name: nighthawk-v5
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./reports:/app/reports
+      - ./nighthawk_config.json:/app/nighthawk_config.json
+    restart: unless-stopped
+    # Nmap scans may need extra network capabilities
+    cap_add:
+      - NET_RAW
+      - NET_ADMIN
+      - NET_BIND_SERVICE
