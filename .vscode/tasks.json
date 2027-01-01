@@ -51,6 +51,33 @@
       "problemMatcher": []
     },
     {
+      "label": "NIGHTHAWK: Docker build",
+      "type": "shell",
+      "command": "docker compose build",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "NIGHTHAWK: Docker run",
+      "type": "shell",
+      "command": "docker compose up -d --build",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "NIGHTHAWK: Docker stop",
+      "type": "shell",
+      "command": "docker compose down",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
       "label": "NIGHTHAWK: Preview man page",
       "type": "shell",
       "command": "man -l nighthawk.1",

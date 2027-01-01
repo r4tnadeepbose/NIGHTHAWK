@@ -6,8 +6,13 @@ services:
       - "8000:8000"
     volumes:
       - ./reports:/app/reports
-      - ./nighthawk_config.json:/app/nighthawk_config.json
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
     # Nmap scans may need extra network capabilities
     cap_add:
       - NET_RAW
