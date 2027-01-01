@@ -21,7 +21,7 @@ class SidebarMixin:
         actions = tk.Frame(self.sidebar, bg=self.PANEL)
         actions.pack(fill=tk.X, side=tk.BOTTOM, padx=15, pady=14)
         self.enterprise_btn = self.make_button(
-            actions, "⚡ ENTER ENTERPRISE", self.start_enterprise_scan, "default",
+            actions, "⚡ 1-CLICK FULL ENTERPRISE SCAN", self.start_enterprise_scan, "default",
             font=("Consolas", 9, "bold"), pady=8)
         self.enterprise_btn.pack(fill=tk.X, pady=(0, 6))
         self.start_btn = self.make_button(actions, "▶  START SCAN", self.start_scan, "primary",
@@ -139,8 +139,13 @@ class SidebarMixin:
         """Apply the Enterprise profile and start one-click scanning."""
         self.profile_var.set("Enterprise 1-Click")
         self.apply_profile("Enterprise 1-Click")
-        self.check_vars["nse_default"].set(True)
-        self.check_vars["nse_vuln"].set(True)
+        for key in (
+            "service", "os", "nse_default", "nse_vuln", "nse_http", "nse_ssl",
+            "traceroute", "open_only", "skip_ping", "resolve_dns", "verbose",
+            "udp_enterprise", "reasons", "iot_discovery", "iot_upnp", "iot_snmp", "iot_mikrotik",
+            "iot_shellshock", "iot_ms17010", "iot_heartbleed", "iot_brute", "iot_default",
+        ):
+            self.check_vars[key].set(True)
         self.start_scan()
 
     def _form_field(self, parent, label, widget):

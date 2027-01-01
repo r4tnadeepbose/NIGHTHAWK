@@ -21,6 +21,19 @@ class ScanMixin:
         """Return the current checkbox state as a plain dictionary."""
         return {key: var.get() for key, var in self.check_vars.items()}
 
+    @staticmethod
+    def _is_admin():
+        if os.name == "nt":
+            try:
+                import ctypes
+                return bool(ctypes.windll.shell32.IsUserAnAdmin())
+            except (AttributeError, OSError):
+                return False
+        try:
+            return os.geteuid() == 0
+        except AttributeError:
+            return False
+
     def _flags_text(self):
         if self.scan_type.get() == "Custom Flags":
             return self.custom_entry.get()
@@ -32,6 +45,11 @@ class ScanMixin:
         ports = self.port_entry.get().strip()
         engine = shutil.which("nmap")
 
+        checked = self._checked_options()
+        if checked.get("os") and not self._is_admin():
+            checked["os"] = False
+        self.udp_xml_path = self.xml_path() if checked.get("udp_enterprise") else None
+
         self.config.update({
             "target": host,
             "ports": ports,
@@ -39,7 +57,7 @@ class ScanMixin:
             "timing": self.timing_var.get(),
             "extra_flags": self.extra_entry.get(),
             "auto_open": self.auto_open_var.get(),
-            **self._checked_options(),
+            **checked,
         })
         self.save_config()
 
@@ -64,7 +82,7 @@ class ScanMixin:
                 timing=self.timing_var.get(),
                 ports=ports,
                 flags_text=self._flags_text(),
-                check_state=self._checked_options(),
+                check_state=checked,
                 custom_flags=self.scan_type.get() == "Custom Flags",
                 xml_path=self.current_xml_path,
                 target=host,
@@ -121,6 +139,21 @@ class ScanMixin:
         self.scan_process = None
 
         if self.is_scanning and code == 0:
+            if self.udp_xml_path is not None:
+                udp_command = [
+                    command[0], "-sU", "--top-ports", "200", "-T4",
+                    "-oX", str(self.udp_xml_path), host,
+                ]
+                try:
+                    udp_proc = subprocess.Popen(
+                        udp_command, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                        creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0,
+                    )
+                    udp_code = udp_proc.wait()
+                    if udp_code != 0:
+                        self.update_ui(self.log, f"[!] UDP enterprise phase exited with code {udp_code}")
+                except OSError as error:
+                    self.update_ui(self.log, f"[!] UDP enterprise phase failed: {error}")
             self.update_ui(self.create_reports, host, ports)
         elif self.is_scanning:
             if self.current_xml_path is not None:

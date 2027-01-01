@@ -6,7 +6,7 @@ from ...reports.insights import all_scripts, open_ports, recommendations, servic
 from ..widgets import Panel, clear_children
 
 RISK_LEVELS = (
-    ("CRITICAL", "CRITICAL"), ("HIGH", "ERROR"), ("REVIEW", "ORANGE"),
+    ("CRITICAL", "CRITICAL"), ("HIGH", "ERROR"), ("MEDIUM", "ORANGE"),
     ("EXPOSED", "WARN"), ("CLEAR", "HEALTHY"),
 )
 
@@ -85,12 +85,18 @@ class OverviewMixin:
         self.draw_risk(self.ACCENT)
 
     def draw_risk(self, color):
-        """Draw the risk ring and label in the given severity color."""
+        """Draw the five-segment severity pie and label."""
         self._risk_color = color
         self.risk_canvas.delete("all")
-        self.risk_canvas.create_oval(30, 10, 170, 150, outline=self.BORDER, width=9)
-        self.risk_canvas.create_arc(30, 10, 170, 150, start=90, extent=270, style=tk.ARC,
-                                    outline=color, width=9)
+        segments = ("#800000", "#FF0000", "#FFA500", "#008000", "#0000FF")
+        start = 90
+        for segment_color in segments:
+            self.risk_canvas.create_arc(
+                30, 10, 170, 150, start=start, extent=-72,
+                style=tk.PIESLICE, outline=self.PANEL, width=2,
+                fill=segment_color,
+            )
+            start -= 72
         self.risk_canvas.create_text(100, 68, text=self.risk_label.get(), fill=color,
                                      font=("Consolas", 11, "bold"), justify=tk.CENTER)
         self.risk_canvas.create_text(100, 106, text="assessment", fill=self.MUTED,

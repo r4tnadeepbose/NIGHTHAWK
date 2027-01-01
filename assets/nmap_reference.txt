@@ -1,0 +1,30 @@
+NMAP QUICK REFERENCE
+
+-sT TCP connect scan
+-sS TCP SYN scan (usually requires elevated privileges)
+-sU UDP scan
+-sn host discovery only
+-sO IP protocol scan
+-p 1-65535 scan all TCP ports
+-r scan ports in numeric order
+-sV service/version detection
+--version-intensity 9 maximum service detection intensity
+-O operating system fingerprinting
+-sC run the default NSE script set
+--script vuln run vulnerability scripts
+--script http-enum enumerate HTTP paths
+--script ssl-enum-ciphers audit TLS ciphers
+--script upnp-info query UPnP information
+--script snmp-info query SNMP information
+--script mikrotik-routeros-version detect MikroTik RouterOS
+--script http-shellshock check for Shellshock
+--script smb-vuln-ms17-010 check for MS17-010
+--script ssl-heartbleed check for Heartbleed
+--script http-brute,ssh-brute,telnet-brute,snmp-brute,ftp-brute run IoT brute checks
+--script http-default-accounts check common default accounts
+-T0 through -T5 timing templates
+-Pn treat all hosts as online
+-n disable DNS resolution
+-v verbose output
+--reason show port state reasons
+--traceroute trace the network path

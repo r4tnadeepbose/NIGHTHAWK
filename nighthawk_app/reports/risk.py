@@ -16,7 +16,7 @@ def assess(records):
         return {"label": "HIGH RISK", "severity": "high", "css": "risk-high",
                 "detail": "High-risk vulnerability evidence detected."}
     if scripts:
-        return {"label": "REVIEW", "severity": "review", "css": "risk-review",
+        return {"label": "MEDIUM RISK", "severity": "review", "css": "risk-review",
                 "detail": "Script findings require review."}
     if current:
         return {"label": "EXPOSED", "severity": "exposed", "css": "risk-exposed",

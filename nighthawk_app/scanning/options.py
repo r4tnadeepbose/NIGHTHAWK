@@ -41,8 +41,8 @@ TIMING_TEMPLATES = {
 
 PROFILES = {
     "Custom / Manual": None,
-    "Enterprise 1-Click": {"type": "TCP Connect (-sT)", "ports": "Top 1000",
-                            "service": True, "os": True, "timing": "Aggressive (T4)"},
+    "Enterprise 1-Click": {"type": "TCP Connect (-sT)", "ports": "1-65535",
+                           "service": True, "os": True, "timing": "Aggressive (T4)"},
     "Quick TCP (Top 100)": {"type": "TCP Connect (-sT)", "ports": "Top 100",
                             "service": True, "os": False, "timing": "Insane (T5)"},
     "Intense Scan (All)": {"type": "TCP Connect (-sT)", "ports": "All",
@@ -74,6 +74,18 @@ CHECK_GROUPS = (
         ("resolve_dns", "Resolve DNS names", "Turn off to use -n", True),
         ("verbose", "Verbose output", "Stream extra detail with -v", False),
         ("reasons", "Show port reasons", "Annotate states with --reason", True),
+        ("udp_enterprise", "UDP enterprise phase", "Scan top 200 UDP ports", False),
+    )),
+    ("IOT DISCOVERY", (
+        ("iot_discovery", "IoT discovery", "Run UPnP and WSD discovery broadcasts", False),
+        ("iot_upnp", "UPnP information", "Query UPnP devices", False),
+        ("iot_snmp", "SNMP information", "Query SNMP devices", False),
+        ("iot_mikrotik", "MikroTik RouterOS", "Detect RouterOS versions", False),
+        ("iot_shellshock", "HTTP Shellshock", "Check for Shellshock", False),
+        ("iot_ms17010", "MS17-010", "Check SMB for EternalBlue", False),
+        ("iot_heartbleed", "Heartbleed", "Check TLS for Heartbleed", False),
+        ("iot_brute", "IoT brute force", "Run HTTP/SSH/Telnet/SNMP/FTP brute checks", False),
+        ("iot_default", "Default accounts", "Check common default accounts", False),
     )),
 )
 
@@ -156,6 +168,8 @@ def build_command(engine, *, scan_type, timing, ports, flags_text, check_state,
         standard = scan_type not in NON_STANDARD_TYPES and scan_type not in EVASION_TYPES
         if check_state.get("service") and standard:
             command.append("-sV")
+            command.append("--version-intensity")
+            command.append("9")
         if check_state.get("os") and standard:
             command.append("-O")
         if check_state.get("nse_default"):
@@ -166,6 +180,20 @@ def build_command(engine, *, scan_type, timing, ports, flags_text, check_state,
             command.extend(["--script", "http-enum"])
         if check_state.get("nse_ssl"):
             command.extend(["--script", "ssl-enum-ciphers"])
+        iot_scripts = (
+            ("iot_discovery", "broadcast-upnp-info,broadcast-wsdd-discover"),
+            ("iot_upnp", "upnp-info"),
+            ("iot_snmp", "snmp-info"),
+            ("iot_mikrotik", "mikrotik-routeros-version"),
+            ("iot_shellshock", "http-shellshock"),
+            ("iot_ms17010", "smb-vuln-ms17-010"),
+            ("iot_heartbleed", "ssl-heartbleed"),
+            ("iot_brute", "http-brute,ssh-brute,telnet-brute,snmp-brute,ftp-brute"),
+            ("iot_default", "http-default-accounts"),
+        )
+        for key, script in iot_scripts:
+            if check_state.get(key):
+                command.extend(["--script", script])
         if check_state.get("traceroute") and standard:
             command.append("--traceroute")
         if check_state.get("open_only"):
@@ -179,6 +207,9 @@ def build_command(engine, *, scan_type, timing, ports, flags_text, check_state,
         if check_state.get("reasons") and "--reason" not in extra:
             command.append("--reason")
         command.extend(extra)
+
+    if scan_type not in NON_STANDARD_TYPES:
+        command.insert(1, "-r")
 
     if ports != "N/A":
         if ports.startswith("--top-ports"):

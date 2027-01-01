@@ -9,6 +9,7 @@ from tkinter import messagebox
 
 from .exporters import ensure_reports_dir, write_reports
 from .html import render_report
+from .pdf import write_pdf_report
 from .risk import SEVERITY_ROLES, assess
 from .. import __version__
 from ..paths import REPORTS_DIR
@@ -22,6 +23,13 @@ FLAG_LABELS = {
 SCRIPT_LABELS = {
     "nse_default": "-sC", "nse_vuln": "vuln", "nse_http": "http-enum", "nse_ssl": "ssl-enum-ciphers",
 }
+IOT_LABELS = {
+    "iot_discovery": "broadcast-upnp-info,broadcast-wsdd-discover",
+    "iot_upnp": "upnp-info", "iot_snmp": "snmp-info",
+    "iot_mikrotik": "mikrotik-routeros-version", "iot_shellshock": "http-shellshock",
+    "iot_ms17010": "smb-vuln-ms17-010", "iot_heartbleed": "ssl-heartbleed",
+    "iot_brute": "iot-brute", "iot_default": "http-default-accounts",
+}
 
 
 class ReportMixin:
@@ -33,6 +41,20 @@ class ReportMixin:
             if self.current_xml_path is None:
                 raise OSError("No report data path was created")
             parsed = parse_nmap_xml(self.current_xml_path, host)
+            if getattr(self, "udp_xml_path", None) is not None:
+                try:
+                    udp = parse_nmap_xml(self.udp_xml_path, host)
+                    seen = {(row["protocol"], row["port"]) for row in parsed["records"]}
+                    parsed["records"].extend(
+                        row for row in udp["records"]
+                        if (row["protocol"], row["port"]) not in seen
+                    )
+                    parsed["features"].update(udp["features"])
+                    for key, value in udp["info"].items():
+                        if value not in ("", "Unknown"):
+                            parsed["info"][key] = value
+                except Exception as error:
+                    self.update_ui(self.log, f"[!] UDP results could not be merged: {error}")
             self._finalize_reports(
                 parsed["records"], host, ports, parsed["info"], parsed["features"], parsed["meta"]
             )
@@ -66,13 +88,17 @@ class ReportMixin:
             base.with_suffix(".html").write_text(
                 render_report(data, base, self.PALETTES), encoding="utf-8"
             )
+            write_pdf_report(base.with_suffix(".pdf"), data)
             self.last_report = base.with_suffix(".html")
 
             if self.current_xml_path is not None:
                 self.current_xml_path.unlink(missing_ok=True)
                 self.current_xml_path = None
+            if getattr(self, "udp_xml_path", None) is not None:
+                self.udp_xml_path.unlink(missing_ok=True)
+                self.udp_xml_path = None
 
-            self.update_ui(self.log, f"[+] Reports saved: {base}.html / .json / .csv / .txt")
+            self.update_ui(self.log, f"[+] Reports saved: {base}.html / .pdf / .json / .csv / .txt")
             self.update_ui(self.refresh_dashboard, data)
             self.update_ui(self.finish_scan, "COMPLETE")
             if self.auto_open_var.get():
@@ -100,6 +126,11 @@ class ReportMixin:
         for key, flag in SCRIPT_LABELS.items():
             if state.get(key):
                 options.append(flag)
+        for key, flag in IOT_LABELS.items():
+            if state.get(key):
+                options.append(f"--script {flag}")
+        if state.get("udp_enterprise"):
+            options.append("-sU --top-ports 200")
         return options
 
     def assess_risk(self, records):

@@ -15,6 +15,7 @@ from .ui.tabs.export import ExportMixin
 from .ui.tabs.live import LiveMixin
 from .ui.tabs.overview import OverviewMixin
 from .ui.tabs.ports import PortsMixin
+from .ui.tabs.reference import ReferenceMixin
 from .ui.tabs.scripts import ScriptsMixin
 from .ui.widgets import MetricCard, TabBar, WidgetMixin
 
@@ -22,7 +23,7 @@ from .ui.widgets import MetricCard, TabBar, WidgetMixin
 class NighthawkApp(
     ThemeMixin, ConfigMixin, WidgetMixin, HeaderMixin, SidebarMixin,
     OverviewMixin, PortsMixin, ScriptsMixin, LiveMixin, ExportMixin,
-    DialogMixin, ScanMixin, ReportMixin,
+    ReferenceMixin, DialogMixin, ScanMixin, ReportMixin,
 ):
     """The desktop application."""
 
@@ -31,6 +32,7 @@ class NighthawkApp(
         ("ports", "Ports & Services"),
         ("scripts", "Scripts"),
         ("live", "Live output"),
+        ("reference", "Reference"),
         ("export", "Export"),
     )
 
@@ -145,6 +147,7 @@ class NighthawkApp(
             "ports": self.build_ports,
             "scripts": self.build_scripts,
             "live": self.build_live,
+            "reference": self.build_reference,
             "export": self.build_export,
         }
         self.tab_frames = {}
