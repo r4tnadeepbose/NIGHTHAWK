@@ -1,1 +1,0 @@
-"""NIGHTHAWK test package."""

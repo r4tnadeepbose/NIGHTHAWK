@@ -1,6 +1,29 @@
-# NIGHTHAWK 3.0.0
+# NIGHTHAWK 5.0.0
+## Docker (Recommended)
 
-A desktop Nmap scanner with a Version 3 security dashboard. NIGHTHAWK turns command-line network scanning into a point-and-click workflow — scan configuration, live output, risk assessment, service insights, and browser reports — with **zero Python package dependencies**.
+Run everything (Nighthawk + Nmap) inside Docker:
+
+```bash
+docker compose up --build
+```
+
+Then open: http://127.0.0.1:8000
+
+Notes:
+- The Docker container runs the **Nighthawk v5 web app** (browser UI) because Tkinter GUI is not available in headless containers.
+- The **Tkinter desktop app** remains available for local use: `python "nighthawk_app  v5/run.py"` (v5) or `python -m nighthawk_app` from the original app folder.
+- Scan reports are saved to `./reports` (mounted volume).
+
+Manual Docker run:
+
+```bash
+docker build -t nighthawk-v5 .
+docker run --rm -p 8000:8000 -v ${PWD}/reports:/app/reports --cap-add NET_RAW --cap-add NET_ADMIN --cap-add NET_BIND_SERVICE nighthawk-v5
+```
+
+---
+
+A desktop Nmap scanner with a Version 5 security dashboard (Tkinter) plus the v4.2 stable app. NIGHTHAWK turns command-line network scanning into a point-and-click workflow — scan configuration, live output, risk assessment, service insights, and browser reports — with **zero Python package dependencies**.
 
 > ⚠️ **Only scan hosts you own or have explicit permission to test.** Unauthorized scanning is illegal in most jurisdictions.
 
@@ -29,14 +52,14 @@ A desktop Nmap scanner with a Version 3 security dashboard. NIGHTHAWK turns comm
 
 ---
 
-## What's New in Version 3
+## What's New in Version 5
 
-Version 3 splits the single-file app into a maintainable package and rebuilds the dashboard interactions.
+Version 5 builds on v4.2 with enterprise scan mode, severity pie chart, and scan/reporting fixes.
 
 <p align="center">
-  <img src="screenshots/nighthawk-overview-dark.png" alt="NIGHTHAWK 3 dashboard in the dark theme" width="900">
+  <img src="screenshot-single.png" alt="NIGHTHAWK 3 dashboard in the dark theme" width="900">
   <br>
-  <sub>Version 3 — button-style tabs, metric cards, risk legend, service mix, and recommendations.</sub>
+  <sub>Version 5 — enterprise 1-click scan, severity pie, risk legend, service mix, and recommendations.</sub>
 </p>
 
 | Area | What changed |
@@ -84,7 +107,7 @@ Version 3 splits the single-file app into a maintainable package and rebuilds th
 - Searchable Nmap cheatsheet, settings window, and version-3 about window.
 
 <p align="center">
-  <img src="screenshots/nighthawk-ports-dark.png" alt="NIGHTHAWK ports and services table" width="900">
+  <img src="screenshot-single.png" alt="NIGHTHAWK ports and services table" width="900">
   <br>
   <sub>Ports &amp; Services — sortable columns, state filter, row copy, and per-port reasons.</sub>
 </p>
@@ -172,7 +195,7 @@ User picks IPs          ▼
 ```
 
 <p align="center">
-  <img src="screenshots/nighthawk-live-light.png" alt="NIGHTHAWK live output tab streaming Nmap output" width="900">
+  <img src="screenshot-single.png" alt="NIGHTHAWK live output tab streaming Nmap output" width="900">
   <br>
   <sub>Live output — command preview, elapsed timer, auto-scroll, and copy controls.</sub>
 </p>
@@ -316,7 +339,7 @@ sudo python3 scanner.py
 ## Using NIGHTHAWK
 
 <p align="center">
-  <img src="screenshots/nighthawk-overview-light.png" alt="NIGHTHAWK dashboard in the light theme" width="900">
+  <img src="screenshot-single.png" alt="NIGHTHAWK dashboard in the light theme" width="900">
   <br>
   <sub>The light theme — the same dashboard, switched with the Light / Dark button.</sub>
 </p>
@@ -345,8 +368,8 @@ sudo python3 scanner.py
 - **Export** — open any of the four formats or a recent report.
 
 <p align="center">
-  <img src="screenshots/nighthawk-scripts-dark.png" alt="NIGHTHAWK scripts browser in dark mode" width="440">
-  <img src="screenshots/nighthawk-scripts-light.png" alt="NIGHTHAWK scripts browser in light mode" width="440">
+  <img src="screenshot-single.png" alt="NIGHTHAWK scripts browser in dark mode" width="440">
+  <img src="screenshot-single.png" alt="NIGHTHAWK scripts browser in light mode" width="440">
   <br>
   <sub>Scripts tab in both themes — findings list, detail pane, search, and copy.</sub>
 </p>
@@ -396,7 +419,7 @@ reports/nighthawk_YYYYMMDD_HHMMSS_<id>.{html,json,csv,txt}
 | **`.txt`** | One line per port, ideal for diffs or grep |
 
 <p align="center">
-  <img src="screenshots/nighthawk-export-light.png" alt="NIGHTHAWK export tab with report cards" width="900">
+  <img src="screenshot-single.png" alt="NIGHTHAWK export tab with report cards" width="900">
   <br>
   <sub>Export tab — format cards, recent reports, and folder shortcuts.</sub>
 </p>
@@ -509,7 +532,7 @@ NIGHTHAWK/
 ├── nighthawk                     ← portable launcher
 ├── README.md
 ├── HELP.md
-├── screenshots/                  ← README captures (dark + light)
+
 │
 ├── .vscode/                      ← optional editor settings
 │
