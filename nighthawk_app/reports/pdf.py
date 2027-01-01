@@ -5,19 +5,34 @@ def write_pdf_report(path, data):
     """Write a simple, standalone PDF summary for a scan."""
     records = data.get("results", [])
     open_ports = [row for row in records if row.get("state") == "open"]
+    findings = sum(len(row.get("scripts", [])) for row in records)
     lines = [
-        f"NIGHTHAWK {data.get('nighthawk_version', '')} - Scan Report",
-        f"Target: {data.get('target', 'Unknown')}",
-        f"Ports: {data.get('ports', 'Unknown')}",
-        f"Open ports: {len(open_ports)}",
-        f"Duration: {data.get('duration', 'Unknown')}",
+        f"NIGHTHAWK {data.get('nighthawk_version', '')} ENTERPRISE SCAN REPORT",
+        "STATUS: SCAN COMPLETE",
         "",
-        "Open ports:",
+        f"TARGET: {data.get('target', 'Unknown')}",
+        f"PORTS: {data.get('ports', 'Unknown')}",
+        f"DURATION: {data.get('duration', 'Unknown')}",
+        f"OPEN PORTS: {len(open_ports)}  |  SCRIPT FINDINGS: {findings}",
+        "",
+        "SCAN CONFIGURATION",
+        f"Command: {data.get('command', 'Unknown')}",
+        f"Options: {', '.join(data.get('options', []))}",
+        "",
+        "PORTS AND SERVICES",
     ]
     lines.extend(
-        f"{row.get('port')}  {row.get('protocol')}  {row.get('service', '')}"
+        f"{row.get('port')}  {row.get('protocol')}  {row.get('state')}  "
+        f"{row.get('service', '')}  {row.get('version', '')}"
         for row in open_ports[:80]
     )
+    lines.extend(["", "SCRIPT FINDINGS"])
+    for row in records:
+        for finding in row.get("scripts", [])[:20]:
+            lines.append(
+                f"{row.get('port')} / {finding.get('id', 'script')}: "
+                f"{finding.get('output', '')[:160]}"
+            )
     text = "\n".join(lines).replace("\r", " ")
 
     escaped = text.encode("ascii", "replace").decode("ascii")

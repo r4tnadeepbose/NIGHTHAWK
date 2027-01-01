@@ -7,6 +7,7 @@ from ..widgets import Panel, ScrollFrame, clear_children
 
 FORMATS = (
     ("html", "HTML report", "Interactive dashboard with filters and a theme toggle."),
+    ("pdf", "PDF report", "MobSF-style standalone scan summary."),
     ("json", "JSON data", "Complete machine-readable object for tooling."),
     ("csv", "CSV table", "Spreadsheet-friendly rows for every port."),
     ("txt", "Plain text", "One line per port for grep, diffs, and archiving."),
@@ -21,7 +22,7 @@ class ExportMixin:
         heading.pack(fill=tk.X, padx=22, pady=(20, 6))
         tk.Label(heading, text="Reports & exports", bg=self.BG, fg=self.FG,
                  font=("Consolas", 16, "bold"), anchor="w").pack(fill=tk.X)
-        tk.Label(heading, text="Every scan writes HTML, JSON, CSV, and TXT reports to the reports folder.",
+        tk.Label(heading, text="Every scan writes HTML, PDF, JSON, CSV, and TXT reports to the reports folder.",
                  bg=self.BG, fg=self.MUTED, font=("Segoe UI", 10), anchor="w").pack(fill=tk.X, pady=(3, 0))
 
         cards = tk.Frame(tab, bg=self.BG)

@@ -47,9 +47,10 @@ class LiveMixin:
                               font=("Consolas", 10), padx=14, pady=12,
                               highlightbackground=self.BORDER, highlightthickness=1)
         self.output.pack(fill=tk.BOTH, expand=True, padx=8, pady=(0, 8))
-        self.output.tag_config("open", foreground=self.HEALTHY)
-        self.output.tag_config("closed", foreground=self.WARN)
-        self.output.tag_config("error", foreground=self.ERROR)
+        self.output.tag_config("open", foreground="#00ffff")
+        self.output.tag_config("closed", foreground="#c4a35f")
+        self.output.tag_config("error", foreground="#b46a5e")
+        self.output.tag_config("vulnerable", foreground="#ff3b3b")
 
         self._elapsed_job = None
         self.scan_started_at = None
@@ -58,7 +59,9 @@ class LiveMixin:
         """Append one line to the live log and color it by simple keywords."""
         self.output.config(state=tk.NORMAL)
         lowered = text.lower()
-        if "open" in lowered:
+        if "vulnerable" in lowered or "critical" in lowered or "exploit" in lowered:
+            tag = ("vulnerable",)
+        elif "open" in lowered:
             tag = ("open",)
         elif "closed" in lowered or "filtered" in lowered:
             tag = ("closed",)

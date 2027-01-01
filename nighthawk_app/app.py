@@ -169,7 +169,11 @@ class NighthawkApp(
             self.refresh_export()
 
     def _bind_shortcuts(self):
-        for index, (key, _label) in enumerate(self.TAB_ITEMS, start=1):
+        shortcut_tabs = {
+            "overview": 1, "ports": 2, "scripts": 3, "live": 4,
+            "export": 5, "reference": 6,
+        }
+        for key, index in shortcut_tabs.items():
             self.root.bind(f"<Control-Key-{index}>", lambda _event, tab=key: self.select_tab(tab))
         self.root.bind("<Control-r>", lambda _event: self.start_scan())
         self.root.bind("<Control-period>", lambda _event: self.stop_scan())

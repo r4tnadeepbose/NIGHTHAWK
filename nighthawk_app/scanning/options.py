@@ -181,7 +181,7 @@ def build_command(engine, *, scan_type, timing, ports, flags_text, check_state,
         if check_state.get("nse_ssl"):
             command.extend(["--script", "ssl-enum-ciphers"])
         iot_scripts = (
-            ("iot_discovery", "broadcast-upnp-info,broadcast-wsdd-discover"),
+            ("iot_discovery", "broadcast-upnp-info,broadcast-wsdd-discover,broadcast-dhcp-discover"),
             ("iot_upnp", "upnp-info"),
             ("iot_snmp", "snmp-info"),
             ("iot_mikrotik", "mikrotik-routeros-version"),

@@ -24,7 +24,7 @@ SCRIPT_LABELS = {
     "nse_default": "-sC", "nse_vuln": "vuln", "nse_http": "http-enum", "nse_ssl": "ssl-enum-ciphers",
 }
 IOT_LABELS = {
-    "iot_discovery": "broadcast-upnp-info,broadcast-wsdd-discover",
+    "iot_discovery": "broadcast-upnp-info,broadcast-wsdd-discover,broadcast-dhcp-discover",
     "iot_upnp": "upnp-info", "iot_snmp": "snmp-info",
     "iot_mikrotik": "mikrotik-routeros-version", "iot_shellshock": "http-shellshock",
     "iot_ms17010": "smb-vuln-ms17-010", "iot_heartbleed": "ssl-heartbleed",

@@ -46,7 +46,7 @@ class PortsMixin:
             self.port_table.heading(name, text=title, command=lambda key=name: self.sort_ports(key))
             self.port_table.column(name, width=width, anchor="w")
         self.port_table.pack(fill=tk.BOTH, expand=True, padx=8, pady=(0, 8))
-        self.port_table.tag_configure("open", foreground=self.HEALTHY)
+        self.port_table.tag_configure("open", foreground="#ff3b3b")
         self.port_table.tag_configure("filtered", foreground=self.WARN)
         self.port_table.tag_configure("closed", foreground=self.ERROR)
         self.port_table.bind("<Double-1>", lambda _event: self.copy_selected_port())

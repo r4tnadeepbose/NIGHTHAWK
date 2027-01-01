@@ -55,12 +55,23 @@ python3 scanner.py
 
 For raw-packet scans such as TCP SYN, UDP, or OS detection, run the application with the privileges required by the selected scan mode.
 
+### Docker web mode
+
+Run the containerized web interface:
+
+```bash
+docker compose up --build
+```
+
+Then open http://127.0.0.1:8000. Reports are stored in `./reports`.
+
 ---
 
 ## Table of Contents
 
 - [What You Can Do](#what-you-can-do)
 - [Download and Use](#download-and-use)
+  - [Docker Web Mode](#docker-web-mode)
 - [What's New in Version 5](#whats-new-in-version-5)
 - [Features](#features)
 - [Interface Tour](#interface-tour)
