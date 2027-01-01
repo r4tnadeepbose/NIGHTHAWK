@@ -8,6 +8,9 @@ __pycache__/
 # Local preferences written by the app
 /nighthawk_config.json
 
+# Local-only Tkinter test build
+/nighthawk-test.py
+
 # Docker / build artifacts
 /Dockerfile
 /docker-compose.yml

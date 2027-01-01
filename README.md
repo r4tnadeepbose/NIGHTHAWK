@@ -1,35 +1,66 @@
 # NIGHTHAWK 5.0.0
-## Docker (Recommended)
 
-Run everything (Nighthawk + Nmap) inside Docker:
+**NIGHTHAWK** is a desktop network scanning and security-reporting tool built around Nmap. It provides a guided interface for configuring scans, viewing live Nmap output, understanding exposed ports and services, assessing risk, and generating HTML, JSON, CSV, and text reports.
 
-```bash
-docker compose up --build
+Nmap is powerful, but its command-line options can be difficult to configure and interpret. NIGHTHAWK solves that problem by turning common scan settings into a point-and-click workflow, validating inputs, reducing repeated command construction, and presenting results in a dashboard with risk and service insights.
+
+## What you can do
+
+- Scan a host, hostname, or CIDR range.
+- Choose scan type, timing, ports, detection, scripts, and output options.
+- Watch scan progress and Nmap output in real time.
+- Review open ports, services, scripts, risk severity, and recommendations.
+- Export scan results and open a standalone HTML report.
+- Switch between light and dark themes.
+
+> **Authorization required:** scan only hosts you own or have explicit permission to test. Unauthorized scanning may be illegal.
+
+## Download and use
+
+Download the GitHub ZIP for the `main` branch:
+
+- [Download NIGHTHAWK for Windows, Kali, and macOS](https://github.com/r4tnadeepbose/NIGHTHAWK/archive/refs/heads/main.zip)
+
+After extracting the ZIP, install Python 3.9 or newer and Nmap, then follow the platform instructions below. No third-party Python packages are required.
+
+### Windows
+
+1. Install [Python 3.9+](https://www.python.org/downloads/) and select **Add Python to PATH**.
+2. Install [Nmap](https://nmap.org/download.html) and confirm `nmap` is available in `PATH`.
+3. Extract the downloaded ZIP.
+4. Open PowerShell in the extracted folder and run:
+
+```powershell
+py .\scanner.py
 ```
 
-Then open: http://127.0.0.1:8000
-
-Notes:
-- The Docker container runs the **Nighthawk v5 web app** (browser UI) because Tkinter GUI is not available in headless containers.
-- The **Tkinter desktop app** remains available for local use: `python "nighthawk_app  v5/run.py"` (v5) or `python -m nighthawk_app` from the original app folder.
-- Scan reports are saved to `./reports` (mounted volume).
-
-Manual Docker run:
+### Kali Linux
 
 ```bash
-docker build -t nighthawk-v5 .
-docker run --rm -p 8000:8000 -v ${PWD}/reports:/app/reports --cap-add NET_RAW --cap-add NET_ADMIN --cap-add NET_BIND_SERVICE nighthawk-v5
+sudo apt update
+sudo apt install -y nmap python3 python3-tk
+git clone https://github.com/r4tnadeepbose/NIGHTHAWK.git
+cd NIGHTHAWK
+./scanner.py
 ```
 
+### macOS
 
-A desktop Nmap scanner with a Version 5 security dashboard (Tkinter) plus the v4.2 stable app. NIGHTHAWK turns command-line network scanning into a point-and-click workflow — scan configuration, live output, risk assessment, service insights, and browser reports — with **zero Python package dependencies**.
+```bash
+brew install nmap python-tk
+git clone https://github.com/r4tnadeepbose/NIGHTHAWK.git
+cd NIGHTHAWK
+python3 scanner.py
+```
 
-> ⚠️ **Only scan hosts you own or have explicit permission to test.** Unauthorized scanning is illegal in most jurisdictions.
+For raw-packet scans such as TCP SYN, UDP, or OS detection, run the application with the privileges required by the selected scan mode.
 
 ---
 
 ## Table of Contents
 
+- [What You Can Do](#what-you-can-do)
+- [Download and Use](#download-and-use)
 - [What's New in Version 5](#whats-new-in-version-5)
 - [Features](#features)
 - [Interface Tour](#interface-tour)
