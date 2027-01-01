@@ -8,7 +8,9 @@ from nighthawk_app import __version__
 from nighthawk_app.reports.html import render_report
 from nighthawk_app.reports.insights import recommendations, service_mix
 from nighthawk_app.reports.risk import assess
-from nighthawk_app.scanning.options import PROFILES, build_command, parse_flags, valid_ports
+from nighthawk_app.scanning.options import (
+    PROFILES, apply_port_preset_text, build_command, parse_flags, valid_ports,
+)
 from nighthawk_app.theme import PALETTES
 
 
@@ -37,7 +39,8 @@ class ValidationTests(unittest.TestCase):
 class CommandTests(unittest.TestCase):
     def test_enterprise_profile(self):
         profile = PROFILES["Enterprise 1-Click"]
-        self.assertEqual(profile["ports"], "1-65535")
+        self.assertEqual(profile["ports"], "All")
+        self.assertEqual(apply_port_preset_text(profile["ports"]), "1-65535")
         self.assertTrue(profile["service"])
         self.assertTrue(profile["os"])
 
