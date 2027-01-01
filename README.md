@@ -103,6 +103,33 @@ Version 5 adds the Enterprise 1-click scan mode, severity reporting, and dashboa
   <sub>Version 5 — Enterprise 1-click scan, severity pie, risk legend, service mix, and recommendations.</sub>
 </p>
 
+### Tkinter application screenshots
+
+<p align="center">
+  <img src="screenshots/nighthawk-overview.png" alt="NIGHTHAWK overview tab" width="900">
+  <br><sub>Overview — Enterprise controls, metrics, risk assessment, and recommendations.</sub>
+</p>
+
+<p align="center">
+  <img src="screenshots/nighthawk-ports.png" alt="NIGHTHAWK ports and services tab" width="900">
+  <br><sub>Ports &amp; Services — searchable and sortable scan results.</sub>
+</p>
+
+<p align="center">
+  <img src="screenshots/nighthawk-scripts.png" alt="NIGHTHAWK scripts tab" width="900">
+  <br><sub>Scripts — NSE findings browser and detail pane.</sub>
+</p>
+
+<p align="center">
+  <img src="screenshots/nighthawk-live.png" alt="NIGHTHAWK live output tab" width="900">
+  <br><sub>Live output — command preview, timer, and streaming Nmap log.</sub>
+</p>
+
+<p align="center">
+  <img src="screenshots/nighthawk-export.png" alt="NIGHTHAWK export tab" width="900">
+  <br><sub>Export — HTML, PDF, JSON, CSV, TXT, and recent reports.</sub>
+</p>
+
 | Area | What changed |
 |---|---|
 | **Architecture** | `scanner.py` is now a tiny launcher; the app lives in `nighthawk_app/` with separate scanning, reports, theme, and UI modules |

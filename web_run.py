@@ -15,7 +15,23 @@ from nighthawk_app.reports.exporters import ensure_reports_dir, write_reports
 from nighthawk_app.reports.html import render_report
 from nighthawk_app.scanning.options import build_command
 from nighthawk_app.scanning.parser import parse_nmap_xml
-from nighthawk_app.theme import PALETTES
+
+PALETTES = {
+    "dark": {
+        "BG": "#0d1116", "PANEL": "#141a21", "PANEL2": "#10161c", "PANEL3": "#1b232b",
+        "BORDER": "#2a343d", "BORDER2": "#1d252c", "FG": "#d6dae0", "MUTED": "#8b949e",
+        "ACCENT": "#7fa6c9", "ACCENT_HOVER": "#95b8d6", "WARN": "#008000",
+        "ERROR": "#FF0000", "ORANGE": "#FFA500", "CRITICAL": "#800000",
+        "HEALTHY": "#0000FF", "ON_ACCENT": "#0b1015",
+    },
+    "light": {
+        "BG": "#f7f4f6", "PANEL": "#ffffff", "PANEL2": "#f7f3f6", "PANEL3": "#eae4e9",
+        "BORDER": "#d9d2d9", "BORDER2": "#e8e2e7", "FG": "#232630", "MUTED": "#6b6f7c",
+        "ACCENT": "#45688c", "ACCENT_HOVER": "#587fa5", "WARN": "#008000",
+        "ERROR": "#FF0000", "ORANGE": "#FFA500", "CRITICAL": "#800000",
+        "HEALTHY": "#0000FF", "ON_ACCENT": "#ffffff",
+    },
+}
 
 
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8000
