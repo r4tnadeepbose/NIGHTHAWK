@@ -41,7 +41,7 @@ TIMING_TEMPLATES = {
 
 PROFILES = {
     "Custom / Manual": None,
-    "Enterprise 1-Click": {"type": "TCP Connect (-sT)", "ports": "All",
+    "Enterprise 1-Click": {"type": "TCP Connect (-sT)", "ports": "1-65535",
                            "service": True, "os": True, "timing": "Aggressive (T4)"},
     "Quick TCP (Top 100)": {"type": "TCP Connect (-sT)", "ports": "Top 100",
                             "service": True, "os": False, "timing": "Insane (T5)"},
@@ -141,6 +141,7 @@ def apply_port_preset_text(preset):
         "Top 100": "--top-ports 100",
         "Top 1000": "--top-ports 1000",
         "All": "1-65535",
+        "1-65535": "1-65535",
     }.get(preset, "1-1024")
 
 

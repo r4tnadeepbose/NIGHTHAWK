@@ -39,7 +39,7 @@ class ValidationTests(unittest.TestCase):
 class CommandTests(unittest.TestCase):
     def test_enterprise_profile(self):
         profile = PROFILES["Enterprise 1-Click"]
-        self.assertEqual(profile["ports"], "All")
+        self.assertEqual(profile["ports"], "1-65535")
         self.assertEqual(apply_port_preset_text(profile["ports"]), "1-65535")
         self.assertTrue(profile["service"])
         self.assertTrue(profile["os"])
