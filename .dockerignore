@@ -1,0 +1,12 @@
+.git
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache
+.vscode
+reports/*
+!reports/.gitkeep
+screenshots
+*.log
+nighthawk_config.json

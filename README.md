@@ -21,7 +21,6 @@ docker build -t nighthawk-v5 .
 docker run --rm -p 8000:8000 -v ${PWD}/reports:/app/reports --cap-add NET_RAW --cap-add NET_ADMIN --cap-add NET_BIND_SERVICE nighthawk-v5
 ```
 
----
 
 A desktop Nmap scanner with a Version 5 security dashboard (Tkinter) plus the v4.2 stable app. NIGHTHAWK turns command-line network scanning into a point-and-click workflow — scan configuration, live output, risk assessment, service insights, and browser reports — with **zero Python package dependencies**.
 
@@ -31,7 +30,7 @@ A desktop Nmap scanner with a Version 5 security dashboard (Tkinter) plus the v4
 
 ## Table of Contents
 
-- [What's New in Version 3](#whats-new-in-version-3)
+- [What's New in Version 5](#whats-new-in-version-5)
 - [Features](#features)
 - [Interface Tour](#interface-tour)
 - [How It Works](#how-it-works)
@@ -452,7 +451,7 @@ python -m nighthawk_app --version
 Example `--help` output:
 
 ```
-NIGHTHAWK 3.0.0 - Advanced Network Scanner
+NIGHTHAWK 5.0.0 - Advanced Network Scanner
 
 Usage: ./scanner.py [OPTIONS]
        python -m nighthawk_app [OPTIONS]

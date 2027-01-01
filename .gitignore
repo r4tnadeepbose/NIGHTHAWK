@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+
+# Generated scan output (keep the folder, not the reports)
+/reports/*
+!/reports/.gitkeep
+
+# Local preferences written by the app
+/nighthawk_config.json
+
+# Docker / build artifacts
+/Dockerfile
+/docker-compose.yml
+
+# Screenshots (only single sentinel file kept in repo)
+/screenshots/*
+!/screenshots/screenshot-single.png
