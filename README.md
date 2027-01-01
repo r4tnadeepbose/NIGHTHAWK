@@ -87,7 +87,7 @@ For raw-packet scans such as TCP SYN, UDP, or OS detection, run the application 
 Version 5 builds on v4.2 with enterprise scan mode, severity pie chart, and scan/reporting fixes.
 
 <p align="center">
-  <img src="screenshots/screenshot-single.png" alt="NIGHTHAWK 3 dashboard in the dark theme" width="900">
+  <img src="screenshots/screenshot-single.png" alt="NIGHTHAWK 5 dashboard in the dark theme" width="900">
   <br>
   <sub>Version 5 — enterprise 1-click scan, severity pie, risk legend, service mix, and recommendations.</sub>
 </p>
@@ -134,7 +134,7 @@ Version 5 builds on v4.2 with enterprise scan mode, severity pie chart, and scan
 - Live MAC / OS lookup and an elapsed timer.
 - Auto-open HTML report toggle.
 - Preferences auto-save to `nighthawk_config.json`, including every option toggle.
-- Searchable Nmap cheatsheet, settings window, and version-3 about window.
+- Searchable Nmap cheatsheet, settings window, and version-5 about window.
 
 <p align="center">
   <img src="screenshots/screenshot-single.png" alt="NIGHTHAWK ports and services table" width="900">
